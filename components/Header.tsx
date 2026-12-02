@@ -9,11 +9,9 @@ export function Header({ showNav = false }: HeaderProps) {
     <header className="w-full border-b border-blue-950/60 bg-[#030611]/80 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
         <Link href="/" className="flex items-center gap-2 group min-w-0">
-          <img
-            src="/logo.png"
-            alt="De Rolê Logo"
-            className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl object-cover shadow-[0_0_8px_rgba(0,149,255,0.2)] group-hover:scale-105 transition-transform flex-shrink-0"
-          />
+          <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-gradient-to-tr from-blue-700 to-blue-400 flex items-center justify-center shadow-[0_0_15px_rgba(0,149,255,0.4)] group-hover:scale-105 transition-transform flex-shrink-0">
+            <span className="text-white font-black text-sm sm:text-lg">DR</span>
+          </div>
           <span className="font-black tracking-wider text-sm sm:text-lg text-white truncate">
             DE ROLÊ <span className="text-blue-500 hidden sm:inline">PRODUÇÕES</span>
           </span>

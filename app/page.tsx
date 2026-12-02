@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "De Rolê Produções",
     images: [
       {
-        url: "/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil&image=https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop",
+        url: "/api/og?title=De+Rolê+Produções&date=2026-06-20T16:00:00&city=Brasil&image=https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop",
         width: 1200,
         height: 630,
         alt: "De Rolê Produções",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "De Rolê Produções",
     description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas.",
-    images: ["/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil&image=https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop"],
+    images: ["/api/og?title=De+Rolê+Produções&date=2026-06-20T16:00:00&city=Brasil&image=https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop"],
   },
 };
 
