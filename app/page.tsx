@@ -4,6 +4,34 @@ import { EventList } from "@/components/EventList";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://derole.com.br"),
+  title: "De Rolê Produções | Festas e Festivais de Música",
+  description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas. Garanta seu ingresso!",
+  openGraph: {
+    title: "De Rolê Produções",
+    description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas.",
+    url: "https://derole.com.br",
+    siteName: "De Rolê Produções",
+    images: [
+      {
+        url: "/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil",
+        width: 1200,
+        height: 630,
+        alt: "De Rolê Produções",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "De Rolê Produções",
+    description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas.",
+    images: ["/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil"],
+  },
+};
 
 export default function Home() {
   const nextEvent = getNextEvent();
