@@ -3,14 +3,30 @@ import React from "react";
 import { readFile } from "fs/promises";
 import { join } from "path";
 
+function removeDiacritics(str: string) {
+  return str ? str.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : "";
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const title = searchParams.get("title") || "De Rolê Produções";
+    const title = removeDiacritics(searchParams.get("title") || "De Rolê Produções");
     const date = searchParams.get("date") || "";
-    const label = searchParams.get("label") || "";
-    const city = searchParams.get("city") || "Brasil";
+    const label = removeDiacritics(searchParams.get("label") || "");
+    const city = removeDiacritics(searchParams.get("city") || "Brasil");
     const image = searchParams.get("image") || "";
+
+    // Load Roboto font from Google Fonts to support accented characters (ã, ê, ó, etc.)
+    let fontData: ArrayBuffer | undefined;
+    let fontBoldData: ArrayBuffer | undefined;
+    try {
+      const [regRes, boldRes] = await Promise.all([
+        fetch("https://fonts.gstatic.com/s/roboto/v30/KFOmCnqEu92Fr1Mu4mxK.ttf"),
+        fetch("https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlfBBc4.ttf"),
+      ]);
+      if (regRes.ok) fontData = await regRes.arrayBuffer();
+      if (boldRes.ok) fontBoldData = await boldRes.arrayBuffer();
+    } catch {}
 
     // Load the official De Rolê logo as base64 data URI
     let logoDataUri = "";
@@ -48,7 +64,7 @@ export async function GET(request: Request) {
             backgroundSize: "cover",
             backgroundPosition: "center",
             padding: "60px",
-            fontFamily: "sans-serif",
+            fontFamily: '"Roboto", sans-serif',
             color: "#ffffff",
           },
         },
@@ -179,6 +195,20 @@ export async function GET(request: Request) {
       {
         width: 1200,
         height: 630,
+        fonts: fontData && fontBoldData ? [
+          {
+            name: "Roboto",
+            data: fontData,
+            weight: 400,
+            style: "normal",
+          },
+          {
+            name: "Roboto",
+            data: fontBoldData,
+            weight: 700,
+            style: "normal",
+          },
+        ] : undefined,
         headers: {
           "Cache-Control": "public, max-age=86400, s-maxage=86400",
         },
