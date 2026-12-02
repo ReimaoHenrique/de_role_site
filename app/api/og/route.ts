@@ -7,7 +7,7 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const title = searchParams.get("title") || "De Rolê Produções";
-    const date = searchParams.get("date") || "Próximo Rolê";
+    const date = searchParams.get("date") || "";
     const city = searchParams.get("city") || "Brasil";
     const image = searchParams.get("image") || "";
 
@@ -95,19 +95,21 @@ export async function GET(request: Request) {
         React.createElement(
           "div",
           { style: { display: "flex", flexDirection: "column", gap: "16px", maxWidth: "900px" } },
-          React.createElement(
-            "div",
-            {
-              style: {
-                fontSize: "20px",
-                fontWeight: 700,
-                color: "#60a5fa",
-                textTransform: "uppercase",
-                letterSpacing: "4px",
-              },
-            },
-            formattedDate
-          ),
+          formattedDate
+            ? React.createElement(
+                "div",
+                {
+                  style: {
+                    fontSize: "20px",
+                    fontWeight: 700,
+                    color: "#60a5fa",
+                    textTransform: "uppercase",
+                    letterSpacing: "4px",
+                  },
+                },
+                formattedDate
+              )
+            : null,
           React.createElement(
             "div",
             {
