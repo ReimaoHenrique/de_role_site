@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oxc.rs/docs/guide/usage/linter/config.json",
+  "plugins": [
+    "typescript",
+    "react"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-unused-vars": "warn",
+    "react/set-state-in-effect": "off",
+    "react/purity": "off"
+  }
+}
