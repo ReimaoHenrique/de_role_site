@@ -7,6 +7,7 @@ export async function GET(request: Request) {
     const title = searchParams.get("title") || "De Rolê Produções";
     const date = searchParams.get("date") || "Próximo Rolê";
     const city = searchParams.get("city") || "Brasil";
+    const image = searchParams.get("image") || "";
 
     let formattedDate = date;
     try {
@@ -31,8 +32,11 @@ export async function GET(request: Request) {
             flexDirection: "column",
             justifyContent: "space-between",
             backgroundColor: "#030611",
-            backgroundImage:
-              "radial-gradient(circle at 25% 25%, rgba(0, 149, 255, 0.2) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(29, 78, 216, 0.15) 0%, transparent 50%)",
+            backgroundImage: image
+              ? `linear-gradient(to top, rgba(3, 6, 17, 0.95), rgba(3, 6, 17, 0.5)), url(${image})`
+              : "radial-gradient(circle at 25% 25%, rgba(0, 149, 255, 0.2) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(29, 78, 216, 0.15) 0%, transparent 50%)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
             padding: "60px",
             fontFamily: "sans-serif",
             color: "#ffffff",
@@ -71,7 +75,7 @@ export async function GET(request: Request) {
             "div",
             {
               style: {
-                backgroundColor: "rgba(30, 58, 138, 0.5)",
+                backgroundColor: "rgba(30, 58, 138, 0.6)",
                 border: "1px solid rgba(59, 130, 246, 0.4)",
                 padding: "8px 20px",
                 borderRadius: "9999px",

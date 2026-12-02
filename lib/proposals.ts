@@ -14,6 +14,7 @@ export interface ProposalData {
   deliverables: string[];
   investment: string;
   status: string;
+  password: string;
 }
 
 export const PROPOSALS: ProposalData[] = [
@@ -38,7 +39,8 @@ export const PROPOSALS: ProposalData[] = [
       "Relatório pós-evento com métricas de alcance e engajamento"
     ],
     investment: "R$ 150.000,00",
-    status: "Em Análise"
+    status: "Em Análise",
+    password: "master2026@rolessp"
   },
   {
     id: "2",
@@ -61,7 +63,8 @@ export const PROPOSALS: ProposalData[] = [
       "Plataforma de credenciamento digital com QR Code"
     ],
     investment: "R$ 220.000,00",
-    status: "Aguardando Aprovação"
+    status: "Aguardando Aprovação",
+    password: "corp2026#villaverde"
   },
   {
     id: "3",
@@ -84,7 +87,8 @@ export const PROPOSALS: ProposalData[] = [
       "Campanha de marketing conjunta nas redes oficiais da casa"
     ],
     investment: "R$ 85.000,00 por edição",
-    status: "Em Negociação"
+    status: "Em Negociação",
+    password: "arenaclub77#sp"
   }
 ];
 

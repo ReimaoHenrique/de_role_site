@@ -27,9 +27,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(proposal.title)}&date=${encodeURIComponent(proposal.date)}&city=${encodeURIComponent(proposal.city)}&image=${encodeURIComponent(proposal.image)}`;
+
   return {
     title: `${proposal.title} | Proposta De Rolê Produções`,
     description: proposal.subtitle,
+    openGraph: {
+      title: proposal.title,
+      description: proposal.subtitle,
+      url: `https://derole.com.br/propostas/${proposal.slug}`,
+      siteName: "De Rolê Produções",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: proposal.title,
+        },
+      ],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: proposal.title,
+      description: proposal.subtitle,
+      images: [ogImageUrl],
+    },
   };
 }
 
@@ -51,7 +74,7 @@ export default async function ProposalDetailPage({ params }: PageProps) {
   const currentYear = 2026;
 
   return (
-    <ProposalAuthWrapper>
+    <ProposalAuthWrapper proposalPassword={proposal.password} slug={proposal.slug}>
       <div className="min-h-screen bg-[#030611] text-zinc-100 flex flex-col selection:bg-blue-600 selection:text-white">
         {/* Header */}
         <Header showNav={false} />

@@ -7,15 +7,18 @@ import { Footer } from "@/components/Footer";
 
 interface ProposalAuthWrapperProps {
   children: ReactNode;
+  proposalPassword?: string;
+  slug?: string;
 }
 
-const PROPOSAL_PASSWORD = "9kR#2vL$8mP!w4X%q7";
+const MASTER_PASSWORD = "9kR#2vL$8mP!w4X%q7";
 
-export function ProposalAuthWrapper({ children }: ProposalAuthWrapperProps) {
+export function ProposalAuthWrapper({ children, proposalPassword = MASTER_PASSWORD, slug = "general" }: ProposalAuthWrapperProps) {
+  const sessionKey = `derole_prop_auth_${slug}`;
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     try {
-      return sessionStorage.getItem("derole_proposta_auth") === "true";
+      return sessionStorage.getItem(sessionKey) === "true" || sessionStorage.getItem("derole_proposta_auth") === "true";
     } catch {
       return false;
     }
@@ -25,19 +28,20 @@ export function ProposalAuthWrapper({ children }: ProposalAuthWrapperProps) {
 
   useEffect(() => {
     try {
-      const auth = sessionStorage.getItem("derole_proposta_auth");
+      const auth = sessionStorage.getItem(sessionKey) || sessionStorage.getItem("derole_proposta_auth");
       if (auth === "true") {
         setIsAuthenticated(true);
       }
     } catch (e) {
       console.error(e);
     }
-  }, []);
+  }, [sessionKey]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === PROPOSAL_PASSWORD) {
+    if (password === proposalPassword || password === MASTER_PASSWORD) {
       try {
+        sessionStorage.setItem(sessionKey, "true");
         sessionStorage.setItem("derole_proposta_auth", "true");
       } catch {}
       setIsAuthenticated(true);
@@ -61,7 +65,7 @@ export function ProposalAuthWrapper({ children }: ProposalAuthWrapperProps) {
                 Área Restrita
               </h1>
               <p className="text-zinc-400 text-xs sm:text-sm mt-2">
-                Insira a senha de 18 dígitos para visualizar as propostas comerciais.
+                Insira a senha específica ou master para visualizar esta proposta.
               </p>
             </div>
 
@@ -89,7 +93,7 @@ export function ProposalAuthWrapper({ children }: ProposalAuthWrapperProps) {
                 type="submit"
                 className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-2xl shadow-[0_0_20px_rgba(0,149,255,0.4)] transition-all hover:scale-[1.02] text-sm"
               >
-                Acessar Propostas
+                Acessar Proposta
               </button>
             </form>
 
