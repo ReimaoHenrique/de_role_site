@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.derole.club"),
   title: "De Rolê Produções",
   description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
