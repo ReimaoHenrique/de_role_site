@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const ogImageUrl = `/api/og?title=${encodeURIComponent(event.title)}&date=${encodeURIComponent(event.date)}&city=${encodeURIComponent(event.city)}&image=${encodeURIComponent(event.image)}`;
+  const ogImageUrl = `https://www.derole.club/api/og?title=${encodeURIComponent(event.title)}&date=${encodeURIComponent(event.date)}&city=${encodeURIComponent(event.city)}&image=${encodeURIComponent(event.image)}`;
 
   return {
     title: `${event.title} | De Rolê Produções`,
