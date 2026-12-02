@@ -40,7 +40,7 @@ export default function ProposalsPluralIndexPage() {
               return (
                 <Link
                   key={proposal.id}
-                  href={`/proposta/${proposal.slug}`}
+                  href={`/propostas/${proposal.slug}`}
                   className="group flex flex-col bg-[#090e1b] border border-blue-950 hover:border-blue-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,149,255,0.2)] hover:-translate-y-1"
                 >
                   <div className="relative h-48 w-full overflow-hidden">
