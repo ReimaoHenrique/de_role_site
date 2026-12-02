@@ -8,6 +8,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const title = searchParams.get("title") || "De Rolê Produções";
     const date = searchParams.get("date") || "";
+    const label = searchParams.get("label") || "";
     const city = searchParams.get("city") || "Brasil";
     const image = searchParams.get("image") || "";
 
@@ -108,6 +109,27 @@ export async function GET(request: Request) {
                   },
                 },
                 formattedDate
+              )
+            : null,
+          label
+            ? React.createElement(
+                "div",
+                {
+                  style: {
+                    display: "flex",
+                    backgroundColor: "rgba(37, 99, 235, 0.9)",
+                    padding: "8px 22px",
+                    borderRadius: "9999px",
+                    fontSize: "18px",
+                    fontWeight: 800,
+                    color: "#ffffff",
+                    textTransform: "uppercase",
+                    letterSpacing: "3px",
+                    boxShadow: "0 0 20px rgba(0, 149, 255, 0.4)",
+                    alignSelf: "flex-start",
+                  },
+                },
+                label
               )
             : null,
           React.createElement(

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const ogImageUrl = `/api/og?title=${encodeURIComponent(proposal.title)}&city=${encodeURIComponent(proposal.city)}&image=${encodeURIComponent(proposal.image)}`;
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(proposal.title)}&label=Proposta&city=${encodeURIComponent(proposal.city)}&image=${encodeURIComponent(proposal.image)}`;
 
   return {
     title: `${proposal.title} | Proposta De Rolê Produções`,
