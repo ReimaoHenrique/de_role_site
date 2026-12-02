@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import React from "react";
+import { readFile } from "fs/promises";
+import { join } from "path";
 
 export async function GET(request: Request) {
   try {
@@ -8,6 +10,13 @@ export async function GET(request: Request) {
     const date = searchParams.get("date") || "Próximo Rolê";
     const city = searchParams.get("city") || "Brasil";
     const image = searchParams.get("image") || "";
+
+    // Load the official De Rolê logo as base64 data URI
+    let logoDataUri = "";
+    try {
+      const logoBuffer = await readFile(join(process.cwd(), "public", "logo.png"));
+      logoDataUri = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+    } catch {}
 
     let formattedDate = date;
     try {
@@ -48,22 +57,18 @@ export async function GET(request: Request) {
           React.createElement(
             "div",
             { style: { display: "flex", alignItems: "center", gap: "16px" } },
-            React.createElement(
-              "div",
-              {
-                style: {
-                  width: "54px",
-                  height: "54px",
-                  borderRadius: "16px",
-                  background: "linear-gradient(135deg, #2563eb, #60a5fa)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  boxShadow: "0 0 30px rgba(0, 149, 255, 0.5)",
-                },
+            React.createElement("img", {
+              src: logoDataUri,
+              width: 54,
+              height: 54,
+              style: {
+                width: "54px",
+                height: "54px",
+                borderRadius: "16px",
+                objectFit: "cover",
+                boxShadow: "0 0 30px rgba(0, 149, 255, 0.5)",
               },
-              React.createElement("span", { style: { fontSize: "28px", fontWeight: 900, color: "#ffffff" } }, "DR")
-            ),
+            }),
             React.createElement(
               "span",
               { style: { fontSize: "24px", fontWeight: 900, letterSpacing: "2px", color: "#ffffff" } },
@@ -132,7 +137,7 @@ export async function GET(request: Request) {
           React.createElement(
             "span",
             { style: { fontSize: "18px", color: "#94a3b8", fontWeight: 600 } },
-            "Garanta seu ingresso em derole.com.br"
+            "Garanta seu ingresso em derole.club"
           ),
           React.createElement(
             "span",

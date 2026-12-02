@@ -7,17 +7,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://derole.com.br"),
+  metadataBase: new URL("https://www.derole.club"),
   title: "De Rolê Produções | Festas e Festivais de Música",
   description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas. Garanta seu ingresso!",
   openGraph: {
     title: "De Rolê Produções",
     description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas.",
-    url: "https://derole.com.br",
+    url: "https://www.derole.club",
     siteName: "De Rolê Produções",
     images: [
       {
-        url: "/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil",
+        url: "/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil&image=https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop",
         width: 1200,
         height: 630,
         alt: "De Rolê Produções",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "De Rolê Produções",
     description: "As melhores experiências, grandes festivais de música eletrônica e festas underground exclusivas.",
-    images: ["/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil"],
+    images: ["/api/og?title=De+Rolê+Produções&date=Temporada+2026&city=Brasil&image=https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop"],
   },
 };
 

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const ogImageUrl = `/api/og?title=${encodeURIComponent(event.title)}&date=${encodeURIComponent(event.date)}&city=${encodeURIComponent(event.city)}`;
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(event.title)}&date=${encodeURIComponent(event.date)}&city=${encodeURIComponent(event.city)}&image=${encodeURIComponent(event.image)}`;
 
   return {
     title: `${event.title} | De Rolê Produções`,
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: event.title,
       description: event.subtitle,
-      url: `https://derole.com.br/${event.slug}`,
+      url: `https://www.derole.club/${event.slug}`,
       siteName: "De Rolê Produções",
       images: [
         {

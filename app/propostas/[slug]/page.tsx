@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: proposal.title,
       description: proposal.subtitle,
-      url: `https://derole.com.br/propostas/${proposal.slug}`,
+      url: `https://www.derole.club/propostas/${proposal.slug}`,
       siteName: "De Rolê Produções",
       images: [
         {
