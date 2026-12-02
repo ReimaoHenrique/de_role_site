@@ -3,7 +3,6 @@ import { Countdown } from "@/components/Countdown";
 import { EventList } from "@/components/EventList";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ProposalHashModal } from "@/components/ProposalHashModal";
 import Link from "next/link";
 
 export default function Home() {
@@ -73,7 +72,7 @@ export default function Home() {
       <section id="sobre" className="py-20 border-t border-blue-950/60 bg-[#02040b]">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-black text-white uppercase tracking-tight">
-            A Produtora <Link href="/#proposta" className="text-blue-500 hover:text-blue-400 transition-colors cursor-pointer">De Rolê</Link>
+            A Produtora <Link href="/propostas" className="text-blue-500 hover:text-blue-400 transition-colors cursor-pointer">De Rolê</Link>
           </h2>
           <p className="text-zinc-400 mt-4 text-base leading-relaxed">
             Nós criamos experiências inesquecíveis. Desde grandes festivais de música eletrônica até festas underground exclusivas. Produção de alto padrão, som de última geração e os melhores encontros da cena.
@@ -83,9 +82,6 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Hash-based Proposal Modal */}
-      <ProposalHashModal />
     </div>
   );
 }
