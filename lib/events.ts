@@ -27,7 +27,7 @@ export const EVENTS: EventData[] = [
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop",
     description: "Prepare-se para 14 horas non-stop com os maiores nomes da música eletrônica mundial em um cenário deslumbrante ao pôr do sol.",
     lineup: ["Vintage Culture", "Alok", "CAT Dealers", "SEVEK", "Chemical Surf"],
-    ticketUrl: "https://ticketmaster.com.br",
+    ticketUrl: "https://tickets.derole.club/",
     price: "R$ 120,00"
   },
   {
@@ -42,7 +42,7 @@ export const EVENTS: EventData[] = [
     image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop",
     description: "Uma noite imersiva com tintas neon, luz negra, intervenções artísticas e muito tech house e techno.",
     lineup: ["ANNA", "Mochakk", "Beltran"],
-    ticketUrl: "https://sympla.com.br",
+    ticketUrl: "https://tickets.derole.club/",
     price: "R$ 90,00"
   },
   {
@@ -57,7 +57,7 @@ export const EVENTS: EventData[] = [
     image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop",
     description: "Aquela festa raiz com som estourado, open bar nas primeiras horas e os DJs mais pesados da cena urbana.",
     lineup: ["DJ GBR", "MC Kevin o Chris", "Triz"],
-    ticketUrl: "https://shotgun.live",
+    ticketUrl: "https://tickets.derole.club/",
     price: "R$ 70,00"
   },
   {
@@ -72,7 +72,7 @@ export const EVENTS: EventData[] = [
     image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop",
     description: "Uma imersão completa na psicodelia com palco imersivo, decoração futurista, som turbinado e os maiores expoentes do trance mundial.",
     lineup: ["Vini Vici", "Astrix", "Liquid Soul", "Infected Mushroom", "Bliss"],
-    ticketUrl: "https://ticketmaster.com.br",
+    ticketUrl: "https://tickets.derole.club/",
     price: "R$ 150,00"
   }
 ];
